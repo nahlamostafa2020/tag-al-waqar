@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تاج الوقار | منصة الدراسات القرآنية بإشراف المعلمة نهى مصطفى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f8f6f0;
+      --bg-soft: #f1eee4;
+      --surface: #ffffff;
+      --olive-light: #9bae8c;
+      --olive-main: #6f8460;
+      --olive-dark: #4a5c3f;
+      --gold: #c6a15b;
+      --gold-soft: #e6d3a7;
+      --text-main: #283024;
+      --text-muted: #5c6856;
+      --border-soft: #dfe5d8;
+      --shadow-sm: 0 6px 20px rgba(74, 92, 63, 0.06);
+      --shadow-md: 0 14px 36px rgba(74, 92, 63, 0.10);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .quran-font {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 246, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--olive-main), var(--olive-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      border: 2px solid var(--gold-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      background-color: rgba(155, 174, 140, 0.22);
+      color: var(--olive-dark);
+    }
+
+    .btn-wa-nav {
+      background-color: var(--olive-dark) !important;
+      color: #fff !important;
+      padding: 8px 16px !important;
+    }
+
+    .btn-wa-nav:hover {
+      background-color: var(--olive-main) !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1160px;
+      margin: 28px auto 0;
+      padding: 0 20px 36px;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f4f6ef 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(155, 174, 140, 0.24);
+      color: var(--olive-dark);
+      border: 1px solid rgba(198, 161, 91, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      color: var(--olive-dark);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p.lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--olive-main), var(--olive-dark));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(74, 92, 63, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-soft);
+      color: var(--olive-dark);
+      border: 1.5px solid var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(198, 161, 91, 0.14);
+    }
+
+    .hadith-box {
+      background-color: var(--bg-cream);
+      border-right: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .hadith-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: var(--olive-dark);
+      margin-bottom: 4px;
+    }
+
+    .hadith-source {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quran-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--gold-soft);
+      box-shadow: var(--shadow-md);
+      background-color: var(--bg-soft);
+      aspect-ratio: 16 / 10;
+    }
+
+    .quran-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .supervisor-mini {
+      background-color: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .supervisor-mini strong {
+      color: var(--olive-dark);
+      font-size: 1rem;
+    }
+
+    .supervisor-mini span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections General */
+    section.block {
+      max-width: 1160px;
+      margin: 0 auto 52px;
+      padding: 0 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tracks Grid */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: rgba(155, 174, 140, 0.24);
+      color: var(--olive-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid rgba(198, 161, 91, 0.4);
+    }
+
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .feature-list li {
+      padding: 5px 0;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .feature-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* Planner & Tajweed */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-cream);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--olive-main);
+      background-color: #fff;
+    }
+
+    .plan-result {
+      margin-top: 18px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+    }
+
+    .plan-result.active {
+      display: block;
+    }
+
+    .plan-summary {
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .days-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .day-chip {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .day-chip input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--olive-dark);
+    }
+
+    .tajweed-item {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background-color: var(--bg-cream);
+    }
+
+    .tajweed-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--olive-dark);
+    }
+
+    .tajweed-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .tajweed-item.open .tajweed-body {
+      display: block;
+    }
+
+    .example-verse {
+      font-family: 'Amiri', serif;
+      font-size: 1.2rem;
+      color: var(--olive-dark);
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px dashed var(--gold);
+    }
+
+    /* Registration Section */
+    .reg-card {
+      background: linear-gradient(135deg, #ffffff, #f4f7f0);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .reg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .wa-direct-note {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--olive-dark);
+      color: #f4f6f0;
+      padding: 32px 20px;
+      margin-top: 30px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-inner a {
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 120;
+      background: linear-gradient(135deg, var(--olive-main), var(--olive-dark));
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 24px rgba(40, 48, 36, 0.25);
+      border: 2px solid var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 900px) {
+      .hero-card,
+      .two-col,
+      .tracks-grid {
+        grid-template-columns: 1fr;
+      }
+      .reg-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-badge">ت</div>
+        <div>
+          <div class="brand-title">تاج الوقار</div>
+          <div class="brand-sub">للدراسات القرآنية · بإشراف المعلمة نهى مصطفى</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#tracks">المسارات</a>
+        <a href="#planner">مخطط الحفظ</a>
+        <a href="#tajweed">دليل التجويد</a>
+        <a href="#register">التسجيل</a>
+        <a href="https://wa.me/201001305465" target="_blank" rel="noopener noreferrer" class="btn-wa-nav">واتساب</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="hero-tag">✦ برنامج قرآني متكامل للطالبات</div>
+          <h1>ارتقِ بصحبة القرآن في <span>تاج الوقار</span></h1>
+          <p class="lead">
+            منصة تعليمية هادئة ومنظمة تُعنى بحفظ كتاب الله، وإتقان أحكام التجويد، وفهم التفسير الميسر تحت إشراف مباشر من <strong>المعلمة نهى مصطفى</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#register" class="btn btn-primary">ابدئي رحلة التسجيل</a>
+            <a href="#planner" class="btn btn-secondary">صممي خطة حفظك</a>
+          </div>
+          <div class="hadith-box">
+            <div class="hadith-text">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</div>
+            <div class="hadith-source">رواه البخاري · بداية مباركة لكل حافظة وطالبة علم</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="quran-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" role="img" aria-label="مصحف مفتوح في أجواء زيتونية وذهبية هادئة">
+              <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e8ede2" />
+                  <stop offset="55%" stop-color="#d4dec8" />
+                  <stop offset="100%" stop-color="#f5f1e6" />
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e3c586" />
+                  <stop offset="100%" stop-color="#b89046" />
+                </linearGradient>
+              </defs>
+              <rect width="800" height="500" fill="url(#bgGrad)" />
+              <circle cx="400" cy="250" r="195" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.55" />
+              <circle cx="400" cy="250" r="175" fill="none" stroke="#6f8460" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.5" />
+              <!-- Open Quran Pages -->
+              <path d="M165 145 Q280 130 400 155 L400 385 Q280 360 165 375 Z" fill="#fffdf7" stroke="url(#goldGrad)" stroke-width="3" />
+              <path d="M635 145 Q520 130 400 155 L400 385 Q520 360 635 375 Z" fill="#fffdf7" stroke="url(#goldGrad)" stroke-width="3" />
+              <line x1="400" y1="155" x2="400" y2="385" stroke="#c6a15b" stroke-width="2.5" />
+              <!-- Decorative Page Lines -->
+              <g stroke="#9bae8c" stroke-width="2" opacity="0.7">
+                <line x1="195" y1="185" x2="375" y2="195" />
+                <line x1="195" y1="215" x2="375" y2="225" />
+                <line x1="195" y1="245" x2="375" y2="255" />
+                <line x1="195" y1="275" x2="375" y2="285" />
+                <line x1="195" y1="305" x2="375" y2="315" />
+                <line x1="195" y1="335" x2="350" y2="343" />
+
+                <line x1="425" y1="195" x2="605" y2="185" />
+                <line x1="425" y1="225" x2="605" y2="215" />
+                <line x1="425" y1="255" x2="605" y2="245" />
+                <line x1="425" y1="285" x2="605" y2="275" />
+                <line x1="425" y1="315" x2="605" y2="305" />
+                <line x1="450" y1="343" x2="605" y2="335" />
+              </g>
+              <text x="400" y="92" text-anchor="middle" fill="#4a5c3f" font-family="Amiri, serif" font-size="34" font-weight="700">تاج الوقار</text>
+              <text x="400" y="438" text-anchor="middle" fill="#5c6856" font-family="Cairo, sans-serif" font-size="16" font-weight="600">حفظ · تجويد · تفسير ميسر</text>
+            </svg>
+          </div>
+          <div class="supervisor-mini">
+            <div>
+              <strong>إشراف تربوي وعلمي: المعلمة نهى مصطفى</strong>
+              <span>متابعة فردية، تصحيح تلاوة، وتشجيع مستمر · +20 100 130 5465</span>
+            </div>
+            <a href="https://wa.me/201001305465" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">تواصل عبر واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks" class="block">
+      <div class="section-head">
+        <h2>مسارات الدراسة في تاج الوقار</h2>
+        <p>منهج متدرج يجمع بين الإتقان والسكينة، يناسب المبتدئات والمواصلات للحفظ</p>
+      </div>
+      <div class="tracks-grid">
+        <div class="card">
+          <div class="icon-pill">١</div>
+          <h3>حفظ القرآن ومراجعته</h3>
+          <p>تثبيت الحفظ بخطوات يومية مدروسة مع نظام مراجعة أسبوعي يمنع التفلت بإذن الله.</p>
+          <ul class="feature-list">
+            <li>تحديد ورد يومي مناسب لوقتك</li>
+            <li>مراجعة تراكمية منظمة</li>
+            <li>متابعة مستمرة مع المعلمة</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon-pill">٢</div>
+          <h3>أحكام التجويد وتصحيح التلاوة</h3>
+          <p>تطبيق عملي لأحكام النون الساكنة والتنوين والمدود والمخارج بأسلوب واضح وميسر.</p>
+          <ul class="feature-list">
+            <li>تدريب عملي على الآيات</li>
+            <li>تصحيح نطق الحروف ومخارجها</li>
+            <li>قواعد مبسطة بلا تعقيد</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon-pill">٣</div>
+          <h3>التفسير الميسر والتدبر</h3>
+          <p>فهم معاني الكلمات والمقاصد العامة للسور لربط الحفظ بالعمل والخشوع في القلب.</p>
+          <ul class="feature-list">
+            <li>شرح مبسط للمعاني والآيات</li>
+            <li>وقفة تدبرية لكل ورد</li>
+            <li>ربط الآيات بالحياة اليومية</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner" class="block">
+      <div class="section-head">
+        <h2>مخطط الحفظ ودليل التجويد</h2>
+        <p>نظّمي وردك الأسبوعي وتابعي إنجازك اليومي بسهولة</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>مخطط الحفظ التفاعلي</h3>
+          <p>اختاري مقدار الحفظ اليومي وعدد أيام الأسبوع لتوليد جدول متابعة سريع.</p>
+          <form id="plannerForm">
+            <div class="form-group">
+              <label for="dailyAmount">المقدار اليومي المستهدف</label>
+              <select id="dailyAmount">
+                <option value="ربع صفحة يومياً">ربع صفحة يومياً (مناسب للبداية)</option>
+                <option value="نصف صفحة يومياً" selected>نصف صفحة يومياً (متوازن)</option>
+                <option value="صفحة كاملة يومياً">صفحة كاملة يومياً (مكثف)</option>
+                <option value="وجهان يومياً">وجهان يومياً (متقدم)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="daysCount">أيام الحفظ في الأسبوع</label>
+              <select id="daysCount">
+                <option value="5">5 أيام أسبوعياً (مع يومين للمراجعة)</option>
+                <option value="6" selected>6 أيام أسبوعياً (مع يوم للمراجعة)</option>
+                <option value="7">طوال الأسبوع</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء خطة المتابعة</button>
+          </form>
+
+          <div id="planResult" class="plan-result active">
+            <div id="planSummary" class="plan-summary">خطة مقترحة: نصف صفحة يومياً · 6 أيام أسبوعياً</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">حددي الأيام التي أتممتِ فيها وردك:</div>
+            <div id="daysChecklist" class="days-checklist"></div>
+          </div>
+        </div>
+
+        <div class="card" id="tajweed">
+          <h3>دليل التجويد السريع</h3>
+          <p>اضغطي على أي قاعدة للاطلاع على شرح مختصر ومثال من القرآن الكريم.</p>
+
+          <div class="tajweed-item open">
+            <div class="tajweed-item-header" onclick="toggleTajweed(this)">
+              <span>أحكام النون الساكنة والتنوين</span>
+              <span>+</span>
+            </div>
+            <div class="tajweed-body">
+              لها أربعة أحكام: الإظهار الحلقي، الإدغام (بغنة وبغير غنة)، الإقلاب، والإخفاء الحقيقي بحسب الحرف التالي لها.
+              <div class="example-verse">مثال إظهار: ﴿مَنْ آمَنَ﴾ · مثال إدغام: ﴿مِنْ يَعْمَلْ﴾</div>
+            </div>
+          </div>
+
+          <div class="tajweed-item">
+            <div class="tajweed-item-header" onclick="toggleTajweed(this)">
+              <span>أحكام الميم الساكنة</span>
+              <span>+</span>
+            </div>
+            <div class="tajweed-body">
+              تأتي الميم الساكنة قبل حروف الهجاء في ثلاثة أحكام: الإخفاء الشفوي (عند الباء)، الإدغام الشفوي (عند الميم)، والإظهار الشفوي (عند باقي الحروف).
+              <div class="example-verse">مثال إخفاء شفوي: ﴿تَرْمِيهِمْ بِحِجَارَةٍ﴾</div>
+            </div>
+          </div>
+
+          <div class="tajweed-item">
+            <div class="tajweed-item-header" onclick="toggleTajweed(this)">
+              <span>القلقلة وحروفها</span>
+              <span>+</span>
+            </div>
+            <div class="tajweed-body">
+              هي اضطراب في مخرج الحرف الساكن عند النطق به حتى يُسمع له نبرة قوية، وحروفها مجموعة في عبارة: (قُطْبُ جَدٍّ).
+              <div class="example-verse">مثال: ﴿وَالْفَلَقِ﴾ · ﴿أَحَدٌ﴾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="block">
+      <div class="section-head">
+        <h2>التسجيل والتواصل المباشر</h2>
+        <p>أدخلي بياناتك ليتم تجهيز رسالة التسجيل وإرسالها مباشرة عبر واتساب بإشراف المعلمة نهى مصطفى</p>
+      </div>
+      <div class="reg-card">
+        <form id="registrationForm">
+          <div class="reg-grid">
+            <div class="form-group">
+              <label for="studentName">الاسم الكامل للطالبة</label>
+              <input type="text" id="studentName" placeholder="اكتبي اسمك هنا" required />
+            </div>
+            <div class="form-group">
+              <label for="trackChoice">المسار المطلوب</label>
+              <select id="trackChoice">
+                <option value="حفظ القرآن ومراجعته">حفظ القرآن ومراجعته</option>
+                <option value="أحكام التجويد وتصحيح التلاوة">أحكام التجويد وتصحيح التلاوة</option>
+                <option value="التفسير الميسر والتدبر">التفسير الميسر والتدبر</option>
+                <option value="برنامج متكامل (حفظ + تجويد + تفسير)">برنامج متكامل (حفظ + تجويد + تفسير)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="levelChoice">المستوى الحالي</label>
+              <select id="levelChoice">
+                <option value="مبتدئة">مبتدئة</option>
+                <option value="متوسطة">متوسطة</option>
+                <option value="حافظة لعدة أجزاء">حافظة لعدة أجزاء</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="preferredTime">الوقت المناسب للدراسة</label>
+              <input type="text" id="preferredTime" placeholder="مثال: مساءً بعد العصر" />
+            </div>
+            <div class="form-group full-span">
+              <label for="notes">ملاحظات إضافية (اختياري)</label>
+              <textarea id="notes" rows="3" placeholder="أي تفاصيل تودين مشاركتها مع المعلمة نهى مصطفى..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+            إرسال طلب التسجيل عبر واتساب
+          </button>
+
+          <div id="msgPreviewBox" class="plan-result" style="margin-top: 16px;">
+            <div class="plan-summary">الرسالة المجهزة للإرسال:</div>
+            <pre id="msgPreviewText" style="white-space: pre-wrap; font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--text-main);"></pre>
+          </div>
+
+          <div class="wa-direct-note">
+            <span>المشرفة: <strong>المعلمة نهى مصطفى</strong> · منصة <strong>تاج الوقار</strong></span>
+            <a id="directWaLink" href="https://wa.me/201001305465" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">
+              فتح واتساب مباشرة
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="font-size: 1.1rem;">تاج الوقار للدراسات القرآنية</strong>
+        <div style="font-size: 0.88rem; opacity: 0.88;">تحت إشراف المعلمة نهى مصطفى · حفظ، تجويد، وتفسير ميسر</div>
+      </div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center;">
+        <a href="#tracks">المسارات</a>
+        <a href="#planner">مخطط الحفظ</a>
+        <a href="#register">التسجيل</a>
+        <a href="https://wa.me/201001305465" target="_blank" rel="noopener noreferrer">واتساب (+20 100 130 5465)</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/201001305465" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="تواصل عبر واتساب">
+    <span>واتساب · تاج الوقار</span>
+  </a>
+
+  <script>
+    const WHATSAPP_URL = "https://wa.me/201001305465";
+    const arDays = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+
+    const plannerForm = document.getElementById("plannerForm");
+    const planSummary = document.getElementById("planSummary");
+    const daysChecklist = document.getElementById("daysChecklist");
+
+    function renderPlan(amount, count) {
+      const numDays = parseInt(count, 10);
+      planSummary.textContent = `خطة المتابعة: ${amount} · ${numDays} أيام في الأسبوع`;
+      daysChecklist.innerHTML = "";
+      for (let i = 0; i < numDays; i++) {
+        const dayName = arDays[i] || `اليوم ${i + 1}`;
+        const label = document.createElement("label");
+        label.className = "day-chip";
+        label.innerHTML = `<input type="checkbox" /> <span>${dayName}</span>`;
+        daysChecklist.appendChild(label);
+      }
+    }
+
+    renderPlan("نصف صفحة يومياً", 6);
+
+    plannerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const amount = document.getElementById("dailyAmount").value;
+      const count = document.getElementById("daysCount").value;
+      renderPlan(amount, count);
+    });
+
+    function toggleTajweed(headerEl) {
+      const item = headerEl.parentElement;
+      item.classList.toggle("open");
+      const sign = headerEl.lastElementChild;
+      if (sign) {
+        sign.textContent = item.classList.contains("open") ? "−" : "+";
+      }
+    }
+
+    const registrationForm = document.getElementById("registrationForm");
+    const msgPreviewBox = document.getElementById("msgPreviewBox");
+    const msgPreviewText = document.getElementById("msgPreviewText");
+    const directWaLink = document.getElementById("directWaLink");
+
+    registrationForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const track = document.getElementById("trackChoice").value;
+      const level = document.getElementById("levelChoice").value;
+      const time = document.getElementById("preferredTime").value.trim() || "غير محدد";
+      const notes = document.getElementById("notes").value.trim() || "لا توجد ملاحظات";
+
+      const message = [
+        "السلام عليكم ورحمة الله وبركاته",
+        "طلب التحاق بمنصة: تاج الوقار",
+        "بإشراف المعلمة: نهى مصطفى",
+        "------------------------",
+        `الاسم: ${name}`,
+        `المسار: ${track}`,
+        `المستوى: ${level}`,
+        `الوقت المناسب: ${time}`,
+        `ملاحظات: ${notes}`
+      ].join("
+");
+
+      msgPreviewText.textContent = message;
+      msgPreviewBox.classList.add("active");
+
+      const encoded = encodeURIComponent(message);
+      const targetUrl = `${WHATSAPP_URL}?text=${encoded}`;
+
+      directWaLink.href = targetUrl;
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
